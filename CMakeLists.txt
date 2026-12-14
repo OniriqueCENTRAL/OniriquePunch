@@ -63,6 +63,13 @@ else()
     option(PUNCH_COPY_AFTER_BUILD "Install the plugin after building" ON)
 endif()
 
+# AAX (Pro Tools) : seulement si on le demande (cmake -DONIRIQUE_AAX=ON), avec le SDK AAX embarqué par JUCE.
+# Pro Tools n'ouvre le .aaxplugin qu'une fois signé avec les outils PACE.
+option(ONIRIQUE_AAX "Compiler aussi le format AAX" OFF)
+if(ONIRIQUE_AAX)
+    list(APPEND PUNCH_FORMATS AAX)
+endif()
+
 juce_add_plugin(OniriquePunch
     COMPANY_NAME "Onirique"
     BUNDLE_ID "com.onirique.punch"
