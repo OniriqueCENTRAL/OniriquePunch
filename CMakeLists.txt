@@ -1,6 +1,12 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(OniriquePunch VERSION 0.1.0 LANGUAGES C CXX)
+if(APPLE)
+    # Universal binary, and the oldest macOS the JUCE 9 runtime supports; read by project(), so set before it.
+    set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "")
+    set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "")
+endif()
+
+project(OniriquePunch VERSION 1.1.0 LANGUAGES C CXX)
 
 # Windows : le runtime C++ À L'INTÉRIEUR du plugin (/MT). Sinon le plugin utilise le MSVCP140.dll déjà chargé par le
 # DAW ; s'il est plus ancien que le compilateur (Cubase), le plugin plante au scan et finit sur la liste de blocage.
@@ -8,12 +14,6 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
-if(APPLE)
-    # Universal binary, and the oldest macOS the JUCE 9 runtime supports.
-    set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "" FORCE)
-    set(CMAKE_OSX_DEPLOYMENT_TARGET "10.13" CACHE STRING "" FORCE)
-endif()
 
 # ---------------------------------------------------------------------------
 # JUCE is looked for next to this file first, then in the PitchBox checkout
@@ -88,7 +88,8 @@ juce_add_binary_data(PunchAssets SOURCES Resources/sigil.png)
 
 target_sources(OniriquePunch PRIVATE
     Source/PluginProcessor.cpp
-    Source/PluginEditor.cpp)
+    Source/PluginEditor.cpp
+    Source/ui/Theme.cpp)
 
 # The licence every Onirique plugin carries: the folder is copied as it is from
 # plugin-license/ in the ONIRIQUE CENTRAL repository, and is only ever changed there.

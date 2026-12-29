@@ -1,0 +1,81 @@
+// Onirique — the shared look of the range
+#pragma once
+#include "../../License/OniriqueTheme.h"
+#include "OniriqueSobre.h"
+
+#include <juce_gui_basics/juce_gui_basics.h>
+
+namespace onirique::theme
+{
+
+using juce::Colour;
+
+// The palette the rest of the Onirique range uses: a near-black ground, a
+// blood-dark panel, and a single ember accent that carries every active state.
+inline const Colour night   { 0xff0d0809 };
+inline const Colour& deep    = onirique::look::deepTint;     // teintés par la couleur de l'interface
+inline const Colour& deep2   = onirique::look::deepTint2;
+inline const Colour& blood   = onirique::look::emberDeep;
+inline const Colour& ember   = onirique::look::emberBar;
+inline const Colour& emberLit = onirique::look::emberLit;
+inline const Colour mist    { 0xfff6eeee };
+inline const Colour bone    { 0xffffecee };
+inline const Colour haze    { 0xffa88f92 };
+inline const Colour line    { 0x21ffd2d6 };
+
+/** A text written in the sources with its accents (the sources are UTF-8). */
+inline juce::String fr (const char* utf8) { return juce::String::fromUTF8 (utf8); }
+
+// Hanken Grotesk for words, JetBrains Mono for numbers; the size is that of
+// the body of the type.
+inline juce::Font displayFont (float height, bool = true) { return onirique::sobre::text (height); }
+inline juce::Font capsFont (float height)                 { return onirique::sobre::text (juce::jmax (11.0f, height * 1.1f)); }
+inline juce::Font monoFont (float height)                 { return onirique::sobre::mono (juce::jmax (11.0f, height)); }
+
+/** The ember-arc knob and segmented controls used across the range. */
+class OniriqueLookAndFeel final : public juce::LookAndFeel_V4
+{
+public:
+    OniriqueLookAndFeel();
+    void applyColours();   // rappelée quand la couleur de l'interface change
+
+    void drawRotarySlider (juce::Graphics&, int x, int y, int width, int height,
+                           float sliderPos, float rotaryStartAngle, float rotaryEndAngle,
+                           juce::Slider&) override;
+
+    void drawButtonBackground (juce::Graphics&, juce::Button&, const juce::Colour&,
+                               bool highlighted, bool down) override;
+
+    void drawButtonText (juce::Graphics&, juce::TextButton&, bool, bool) override;
+
+    void drawComboBox (juce::Graphics&, int width, int height, bool,
+                       int, int, int, int, juce::ComboBox&) override;
+
+    void positionComboBoxText (juce::ComboBox&, juce::Label&) override;
+
+    juce::Font getLabelFont (juce::Label&) override;
+
+    // Drop-down menus: a dark red card, a lit dot beside the current choice.
+    void drawPopupMenuBackgroundWithOptions (juce::Graphics&, int width, int height,
+                                             const juce::PopupMenu::Options&) override;
+    void drawPopupMenuItemWithOptions (juce::Graphics&, const juce::Rectangle<int>& area, bool highlighted,
+                                       const juce::PopupMenu::Item&, const juce::PopupMenu::Options&) override;
+    void drawPopupMenuSectionHeaderWithOptions (juce::Graphics&, const juce::Rectangle<int>& area,
+                                                const juce::String& name, const juce::PopupMenu::Options&) override;
+    void getIdealPopupMenuItemSizeWithOptions (const juce::String& text, bool isSeparator, int standardHeight,
+                                               int& idealWidth, int& idealHeight,
+                                               const juce::PopupMenu::Options&) override;
+    int getPopupMenuBorderSizeWithOptions (const juce::PopupMenu::Options&) override;
+    int getMenuWindowFlags() override;
+
+    /** A label carrying the "pill" property is drawn as the value readout that
+        sits under every knob of the range: a dark capsule with its LED. */
+    void drawLabel (juce::Graphics&, juce::Label&) override;
+
+    // The short description that appears when the pointer rests on a control.
+    juce::Rectangle<int> getTooltipBounds (const juce::String& text, juce::Point<int> screenPos,
+                                           juce::Rectangle<int> parentArea) override;
+    void drawTooltip (juce::Graphics&, const juce::String& text, int width, int height) override;
+};
+
+} // namespace onirique::theme

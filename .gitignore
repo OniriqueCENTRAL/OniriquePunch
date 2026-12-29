@@ -3,3 +3,6 @@ JUCE/
 ARA_SDK/
 *.vst3
 *.component
+build-*/
+*.log
+dist/
